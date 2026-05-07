@@ -106,6 +106,7 @@ export function Projects() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
+            data-lenis-prevent
             className="fixed inset-0 z-80 flex items-end justify-center bg-black/60 px-4 pb-4 pt-8 backdrop-blur-md sm:items-center sm:p-6"
             onClick={() => setActive(null)}
           >
@@ -153,6 +154,69 @@ export function Projects() {
                 <p className="mt-4 text-base leading-relaxed text-muted-foreground">
                   {active.description}
                 </p>
+
+                <div className="mt-8">
+                  <h4 className="mb-3 font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
+                    Problem
+                  </h4>
+                  <p className="text-sm leading-relaxed text-foreground">
+                    {active.problem}
+                  </p>
+                </div>
+
+                <div className="mt-8">
+                  <h4 className="mb-3 font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
+                    Approach
+                  </h4>
+                  <p className="text-sm leading-relaxed text-foreground">
+                    {active.approach}
+                  </p>
+                </div>
+
+                <div className="mt-8">
+                  <h4 className="mb-3 font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
+                    Features
+                  </h4>
+                  <ul className="space-y-2.5">
+                    {active.features.map((f, i) => (
+                      <li
+                        key={i}
+                        className="flex gap-3 text-sm leading-relaxed text-foreground"
+                      >
+                        <span className="mt-2 inline-block h-1 w-1 shrink-0 rounded-full bg-accent" />
+                        <span>{f}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="mt-8">
+                  <h4 className="mb-3 font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
+                    Workflows
+                  </h4>
+                  <div className="space-y-6">
+                    {active.workflows.map((w, i) => (
+                      <div
+                        key={i}
+                        className="rounded-2xl border border-border bg-background/40 p-5"
+                      >
+                        <h5 className="mb-3 text-sm font-semibold text-foreground">
+                          {w.name}
+                        </h5>
+                        <ol className="space-y-2 text-sm leading-relaxed text-muted-foreground">
+                          {w.steps.map((step, j) => (
+                            <li key={j} className="flex gap-3">
+                              <span className="font-mono text-[11px] text-accent shrink-0 w-5 mt-0.5">
+                                {String(j + 1).padStart(2, "0")}
+                              </span>
+                              <span>{step}</span>
+                            </li>
+                          ))}
+                        </ol>
+                      </div>
+                    ))}
+                  </div>
+                </div>
 
                 <div className="mt-8">
                   <h4 className="mb-3 font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
