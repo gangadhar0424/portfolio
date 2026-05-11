@@ -4,7 +4,7 @@ import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { Github } from "@/components/ui/BrandIcons";
 import type { MouseEvent as ReactMouseEvent } from "react";
-import type { Project } from "@/lib/data";
+import { projects, type Project } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
 interface ProjectCardProps {
@@ -123,7 +123,8 @@ export function ProjectCard({ project, index, onOpen }: ProjectCardProps) {
               <ArrowUpRight size={12} />
             </button>
             <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-              {String(index + 1).padStart(2, "0")} / 09
+              {String(index + 1).padStart(2, "0")} /{" "}
+              {String(projects.length).padStart(2, "0")}
             </span>
           </div>
         </div>

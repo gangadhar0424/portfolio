@@ -15,6 +15,7 @@ const FILTERS: ("All" | ProjectCategory)[] = [
   "Prompt Engineering",
   "RAG",
   "Multi-Agent",
+  "Automation",
   "Deep Learning",
   "Computer Vision",
   "Full-Stack",

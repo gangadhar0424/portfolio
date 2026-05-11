@@ -108,7 +108,8 @@ export type ProjectCategory =
   | "RAG"
   | "Frontend"
   | "Multi-Agent"
-  | "Prompt Engineering";
+  | "Prompt Engineering"
+  | "Automation";
 
 export type Workflow = {
   name: string;
@@ -132,6 +133,74 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    slug: "resume-automation-agent",
+    title: "AI Resume Automation Agent",
+    short:
+      "n8n pipeline that scrapes LinkedIn daily, tailors a Gemini-rewritten resume per posting, and emails the PDF.",
+    description:
+      "An end-to-end n8n automation that runs every morning to scrape relevant LinkedIn job postings, rewrite the user's resume with Google Gemini AI to match each job description, render a polished LaTeX PDF, and email the tailored applications. Supabase tracks processed jobs to prevent duplicate applications, and the whole pipeline runs unattended on a daily cron trigger so the user wakes up to fresh, role-specific resumes.",
+    problem:
+      "Job seekers spend two to three hours a day manually rewriting their resume for each posting they apply to. Templates help, but each role wants different keywords and emphasis — so the work stays slow, repetitive, and easy to skip when volume is high.",
+    approach:
+      "Orchestrated the full pipeline in n8n — Apify scrapes LinkedIn for matching listings, Google Docs supplies the base resume, Gemini rewrites it per job description, LaTeX renders the PDF, Supabase deduplicates against prior runs, and Gmail dispatches the result. A cron node runs the graph daily so the user wakes up to fresh, role-specific resumes already in their inbox.",
+    features: [
+      "Daily cron trigger at 7:00 AM that runs the full pipeline unattended.",
+      "Apify-driven LinkedIn job scraper with configurable role, location, and posting-recency filters.",
+      "Supabase-backed dedupe table that filters out jobs already processed in prior runs.",
+      "Base resume sourced from a user-owned Google Doc, kept as the single source of truth.",
+      "Per-job resume rewriting via Google Gemini, tuned to match the JD's keywords and emphasis.",
+      "LaTeX-based PDF rendering for a polished, ATS-friendly output.",
+      "Generated PDFs auto-uploaded to Google Drive for permanent archival.",
+      "Gmail API delivery of each tailored resume to the user's inbox with the job link and a short summary.",
+      "Idempotent runs — re-running the same day skips already-processed listings.",
+      "JSON-exportable workflow (My_workflow.json) so the pipeline can be imported into any n8n instance.",
+    ],
+    workflows: [
+      {
+        name: "Daily run (full cycle)",
+        steps: [
+          "Cron node fires at 7:00 AM.",
+          "Apify scrapes LinkedIn for jobs matching the configured filters (role, location, recency).",
+          "Each scraped job is checked against the Supabase dedupe table; already-processed jobs are skipped.",
+          "The base resume is pulled from the user's Google Doc.",
+          "Gemini rewrites the resume against each new JD, emphasizing matching skills and keywords.",
+          "LaTeX renders the tailored resume into a PDF.",
+          "PDF is uploaded to Google Drive for archival.",
+          "Gmail API emails the tailored PDF with the job link and a short summary.",
+          "Job ID is written to Supabase so future runs skip it.",
+        ],
+      },
+      {
+        name: "Initial setup",
+        steps: [
+          "Import My_workflow.json into the user's n8n instance.",
+          "Create the dedupe table in Supabase using the schema from the README.",
+          "Wire credentials for Apify, Google Cloud (Docs / Drive / Gmail), Gemini, and Supabase.",
+          "Edit the Apify search node with role title, location, and posting-recency filters.",
+          "Activate the workflow; the cron schedule takes over from there.",
+        ],
+      },
+    ],
+    highlights: [
+      "Built an end-to-end n8n workflow that scrapes LinkedIn daily, tailors a Gemini-rewritten resume per posting, and emails the result without any manual step.",
+      "Implemented Supabase-based deduplication so the pipeline is idempotent across daily runs and never sends duplicate applications.",
+      "Integrated five external services (Apify, Google Docs, Gemini, LaTeX renderer, Gmail) into a single orchestrated graph driven by a cron trigger.",
+    ],
+    stack: [
+      "n8n",
+      "Google Gemini API",
+      "Apify",
+      "Supabase",
+      "Google Docs API",
+      "Google Drive API",
+      "Gmail API",
+      "LaTeX",
+    ],
+    categories: ["Automation", "LLM", "Prompt Engineering"],
+    github: "https://github.com/gangadhar0424/resume-Automation-",
+    accent: "from-yellow-500 to-orange-500",
+  },
   {
     slug: "warehouse-management-system",
     title: "AI-Powered Grain Warehouse Management System",
